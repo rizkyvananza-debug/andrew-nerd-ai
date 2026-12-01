@@ -1,0 +1,15 @@
+{
+  "name": "nerd-project-auto-ai-vercel",
+  "version": "5.2.0",
+  "private": true,
+  "description": "Free-first universal website, source-code and mobile-package analyzer with Telegram and dashboard workflow",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "mammoth": "^1.9.0",
+    "pdf-parse": "^1.1.1",
+    "xlsx": "^0.18.5"
+  }
+}

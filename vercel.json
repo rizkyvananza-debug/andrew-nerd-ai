@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "functions": {
+    "api/telegram.js": {
+      "maxDuration": 30,
+      "includeFiles": "skills/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    }
+  ]
+}
