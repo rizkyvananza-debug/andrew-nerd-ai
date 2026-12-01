@@ -1,0 +1,41 @@
+{
+  "maxBytes": 18874368,
+  "textFormats": [
+    "txt",
+    "md",
+    "csv",
+    "tsv",
+    "json",
+    "xml",
+    "html",
+    "htm",
+    "css",
+    "js",
+    "ts",
+    "py",
+    "sql",
+    "yaml",
+    "yml",
+    "sh",
+    "env"
+  ],
+  "documentFormats": [
+    "pdf",
+    "docx",
+    "xlsx",
+    "xls",
+    "ods"
+  ],
+  "archiveFormats": [
+    "zip",
+    "apk",
+    "aab",
+    "ipa"
+  ],
+  "imageFormats": [
+    "jpg",
+    "jpeg",
+    "png",
+    "webp"
+  ]
+}
