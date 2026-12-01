@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "syntax-and-edge-cases",
+    "injection-and-secrets",
+    "complexity"
+  ],
+  "maxItems": 3
+}
