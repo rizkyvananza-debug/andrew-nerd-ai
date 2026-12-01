@@ -92,6 +92,10 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { ok: false, error: "Method tidak didukung." });
   const startedAt = Date.now();
   let errorTarget = null;
+  // true sampai update lolos dedup. Kegagalan di fase ini (config/Redis/enkripsi) dijawab 500
+  // supaya muncul di getWebhookInfo -> last_error_message dan Telegram mengulang update tersebut,
+  // bukan 200 yang membuat bot terlihat diam.
+  let early = true;
 
   try {
     const config = await getConfig();
@@ -113,6 +117,7 @@ module.exports = async function handler(req, res) {
         return send(res, 200, { ok: true, duplicate: true });
       }
     }
+    early = false;
 
     // ------------------------------------------------------------------
     // Handler Inline Button Callback (mis. "Pasang Versi Perbaikan")
@@ -350,6 +355,14 @@ module.exports = async function handler(req, res) {
     const skillBudgetMs = Math.max(4000, Math.min(SKILL_TIMEOUT_MS, HANDLER_BUDGET_MS - (Date.now() - startedAt) - 3500));
     const hasAttachment = Boolean(message.document || message.photo || message.video || message.audio || message.voice);
     const fileReq = parseFileRequest(rawCaptionOrText);
+
+    if (/^\/to(?:@\w+)?\s*$/i.test(rawCaptionOrText)) {
+      await telegramCall(token, "sendMessage", {
+        chat_id: chatId,
+        text: "Format: /to<ext> [nama]\nContoh: /tojs · /topy · /tojson · /tocsv · /toipa · /tozip\nKonversi jawaban terakhir bot, atau balas pesan bot dengan perintah ini."
+      });
+      return send(res, 200, { ok: true });
+    }
 
     // A. Perintah langsung /to<ext> (konversi jawaban terakhir bot via file-sender)
     const toCmdMatch = /^\/to([a-z0-9]{1,12})(?:@\w+)?(?:\s+([\s\S]*))?$/i.exec(rawCaptionOrText);
@@ -637,7 +650,9 @@ module.exports = async function handler(req, res) {
     // G. Chaining 3: File Sender (jika user meminta output file) atau kirim teks singkat
     if (fileMode) {
       const senderSkill = (await getAllSkills(false)).find(s => s.name === "file-sender");
-      const filename = sanitizeFileName(fileReq?.filename || `${matched?.skill?.name || "hasil"}.${ext}`, `hasil.${ext}`);
+      const infraSkills = ["file-sender", "web-scraper", "file-analyzer"];
+      const nameBase = matched?.skill && !infraSkills.includes(matched.skill.name) ? matched.skill.name : "hasil";
+      const filename = sanitizeFileName(fileReq?.filename || `${nameBase}.${ext}`, `hasil.${ext}`);
       try {
         if (senderSkill?.hasScript) {
           await executeSkillScript(senderSkill, {
@@ -685,6 +700,9 @@ module.exports = async function handler(req, res) {
     return send(res, 200, { ok: true, provider: result.provider, skill: matched?.skill?.name || null });
   } catch (error) {
     console.error("telegram webhook:", error);
+    if (early) {
+      return send(res, 500, { ok: false, error: `Inisialisasi gagal: ${shortError(error)}` });
+    }
     if (errorTarget) {
       try {
         await telegramCall(errorTarget.token, "sendMessage", { chat_id: errorTarget.chatId, text: `⚠️ ${shortError(error)}` }, 5000);
