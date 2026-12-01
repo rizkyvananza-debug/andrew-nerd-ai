@@ -1,0 +1,15 @@
+{
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36 NerdProjectBot/6.0",
+  "timeoutMs": 8000,
+  "maxRedirects": 4,
+  "maxBodyBytes": 1500000,
+  "maxTextChars": 60000,
+  "supportedFormats": [
+    "txt",
+    "json",
+    "csv",
+    "tsv",
+    "html",
+    "md"
+  ]
+}
