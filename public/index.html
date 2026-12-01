@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131e">
+  <title>NERD PROJECT AUTO AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c1020;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#a6afc5;--text:#f5f7ff;--accent:#a8b7ff;--good:#6ee7b7;--bad:#fda4af}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 4%,rgba(104,123,255,.28),transparent 36%),radial-gradient(ellipse at 92% 22%,rgba(125,84,210,.2),transparent 34%),linear-gradient(145deg,#0b1020,#171b2c 58%,#101522);background-attachment:fixed}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+    .wrap{max-width:1120px;margin:auto;padding:34px 22px 70px;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));border:1px solid var(--line);box-shadow:inset 0 1px rgba(255,255,255,.3),0 10px 30px #0004;font-size:22px}.brand h1{font-size:16px;letter-spacing:.11em;margin:0;font-weight:750}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(18px);border-radius:99px;padding:7px 12px;color:#cbd3e8;font-size:12px}
+    .hero{padding:30px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.045));backdrop-filter:blur(28px);box-shadow:0 24px 70px #0004,inset 0 1px rgba(255,255,255,.17);margin-bottom:20px}.eyebrow{color:#bdc8ff;font-size:11px;letter-spacing:.18em;font-weight:700}.hero h2{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-.045em;margin:10px 0}.hero p{color:#b6bfd3;max-width:640px;margin:0}.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px}.panel{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(24px);border-radius:24px;padding:22px;box-shadow:0 18px 48px #0003,inset 0 1px rgba(255,255,255,.1);min-width:0}.panel h3{font-size:16px;margin:0 0 5px}.sub{color:var(--muted);font-size:12px;margin:0 0 19px}.field{margin:14px 0}.field label{display:block;color:#c8d0e2;font-size:12px;margin:0 0 7px}.input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.14);border-radius:13px;background:rgba(4,8,19,.36);color:var(--text);padding:12px 13px;outline:none;font:inherit;transition:.2s}.input:focus,select:focus,textarea:focus{border-color:#a9b8ff;box-shadow:0 0 0 3px #879cff22}.input::placeholder,textarea::placeholder{color:#78839b}textarea{min-height:90px;resize:vertical}.btn{border:1px solid rgba(255,255,255,.2);border-radius:13px;padding:11px 16px;color:#11172a;background:linear-gradient(135deg,#dce3ff,#9eafff);font-weight:750;cursor:pointer;box-shadow:0 8px 22px #6d83ff25;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.secondary{background:rgba(255,255,255,.08);color:#e8ecfa;box-shadow:none}.btn.danger{color:#ffdce1;background:rgba(255,100,125,.12);box-shadow:none;border-color:#ff9aaa44}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.provider{padding:14px 0;border-top:1px solid rgba(255,255,255,.09)}.provider:first-of-type{border-top:0}.provider-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.provider-name{font-weight:700;font-size:13px}.hint{font-size:11px;color:#8f9ab1}.status{font-size:11px;color:var(--muted)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#758198;margin-right:6px}.dot.on{background:var(--good);box-shadow:0 0 10px #6ee7b788}.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;background:rgba(255,255,255,.035)}.stat b{display:block;font-size:13px;margin-bottom:4px}.stat span{color:var(--muted);font-size:11px}.notice{padding:12px 14px;border-radius:13px;background:rgba(135,157,255,.1);border:1px solid rgba(150,170,255,.18);color:#cbd5ff;font-size:12px;margin-top:14px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 17px;border:1px solid var(--line);background:rgba(22,28,46,.94);backdrop-filter:blur(20px);border-radius:14px;box-shadow:0 12px 36px #0006;transition:.25s;z-index:5;max-width:90vw;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.login{max-width:420px;margin:12vh auto;padding:28px}.hidden{display:none!important}.footer{text-align:center;color:#77829a;font-size:11px;margin-top:24px}.order{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:7px 10px;border-radius:10px;background:#ffffff0d;border:1px solid var(--line);font-size:11px;color:#d7def1}
+    @media(max-width:780px){.wrap{padding:20px 14px 50px}.layout{grid-template-columns:1fr}.hero{padding:23px}.panel{padding:18px}.top{align-items:flex-start}.pill{white-space:nowrap}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">✳</div><div><h1>NERD PROJECT</h1><p>AUTO AI · PERSONAL CONTROL CENTER</p></div></div>
+      <div class="pill">● PRIVATE DASHBOARD</div>
+    </header>
+
+    <section id="login" class="panel login">
+      <div class="eyebrow">ADMIN ACCESS</div><h2 style="margin:8px 0">Welcome back.</h2>
+      <p class="sub">Masuk ke dashboard pribadi NERD PROJECT AUTO AI.</p>
+      <div class="field"><label>Password admin</label><input id="password" class="input" type="password" placeholder="Masukkan password admin"></div>
+      <button class="btn" id="loginBtn">Masuk dashboard</button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="hero">
+        <div class="eyebrow">YOUR PERSONAL AI WORKSPACE</div>
+        <h2>One bot.<br>Many minds.</h2>
+        <p>Hubungkan Telegram dan atur beberapa AI provider dalam satu dashboard bergaya iOS glass.</p>
+      </section>
+      <div class="layout">
+        <section class="panel">
+          <h3>Telegram connection</h3><p class="sub">Hubungkan satu bot Telegram milikmu melalui webhook Vercel.</p>
+          <div class="field"><label>Bot Token dari @BotFather</label><input id="telegramToken" class="input" type="password" placeholder="Token baru atau kosong jika sudah tersimpan"></div>
+          <div class="statgrid">
+            <div class="stat"><b id="telegramState">Belum dicek</b><span>Telegram status</span></div>
+            <div class="stat"><b id="botUsername">—</b><span>Bot username</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="connectBtn">Hubungkan bot</button>
+            <button class="btn secondary" id="refreshBtn">Refresh status</button>
+            <button class="btn danger" id="disconnectBtn">Putuskan</button>
+          </div>
+          <div class="notice">Webhook aktif saat project sudah di-deploy ke Vercel. Jangan bagikan token bot atau password admin.</div>
+        </section>
+
+        <section class="panel">
+          <h3>AI provider routing</h3><p class="sub">Urutan provider saat bot menjawab. Jika satu gagal, sistem mencoba berikutnya.</p>
+          <div class="field"><label>Urutan fallback</label>
+            <select id="order" class="input">
+              <option value="gemini,groq,openrouter,ollama">Gemini → Groq → OpenRouter → Ollama</option>
+              <option value="ollama,gemini,groq,openrouter">Ollama → Gemini → Groq → OpenRouter</option>
+              <option value="groq,gemini,openrouter,ollama">Groq → Gemini → OpenRouter → Ollama</option>
+              <option value="openrouter,gemini,groq,ollama">OpenRouter → Gemini → Groq → Ollama</option>
+            </select>
+          </div>
+          <div class="statgrid">
+            <div class="stat"><b id="providerCount">0 / 4</b><span>Provider siap</span></div>
+            <div class="stat"><b>Auto fallback</b><span>Aktif berdasarkan urutan</span></div>
+          </div>
+          <div class="field"><label>System prompt bot</label><textarea id="systemPrompt" placeholder="Atur karakter dan cara AI menjawab..."></textarea></div>
+          <button class="btn" id="saveBtn">Simpan pengaturan</button>
+        </section>
+      </div>
+
+      <section class="panel" style="margin-top:18px">
+        <h3>Universal file analyzer</h3><p class="sub">Analisis source code, ZIP project, APK, AAB, dan IPA. Batas upload dashboard 2 MB per file; Telegram dapat menerima file lebih besar sesuai batas bot.</p>
+        <div class="field"><label>Pilih file</label><input id="analysisFile" class="input" type="file"></div>
+        <button class="btn" id="analyzeFileBtn">Analisis file</button>
+        <pre id="analysisOutput" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#dce3ff;font-size:12px;margin-top:14px"></pre>
+      </section>
+      <section class="panel" style="margin-top:18px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div>
+            <h3>Modular skills registry</h3>
+            <p class="sub" style="margin-bottom:0">Pemantauan otomatis folder <code>skills/</code> (frontmatter YAML, instruksi AI murni, &amp; worker script).</p>
+          </div>
+          <div class="pill" id="skillsSummary">Memuat...</div>
+        </div>
+        <div id="skillsList" style="margin-top:14px"></div>
+      </section>
+      <section class="panel" style="margin-top:18px">
+        <h3>Provider credentials</h3><p class="sub">API key dienkripsi di server. Kolom kosong berarti memakai key yang sudah tersimpan.</p>
+        <div id="providers"></div>
+        <div class="footer">NERD PROJECT AUTO AI · VERCEL EDITION</div>
+      </section>
+    </section>
+    <div class="footer">Personal deployment · Keep your secrets private</div>
+  </main>
+  <div class="toast" id="toast"></div>
+<script>
+const names = {
+  gemini:{title:"Google Gemini",model:"gemini-2.5-flash",placeholder:"gemini-2.5-flash",hint:"Google AI Studio API key"},
+  groq:{title:"Groq",model:"llama-3.3-70b-versatile",placeholder:"Model Groq yang tersedia",hint:"Groq API key"},
+  openrouter:{title:"OpenRouter",model:"openrouter/free",placeholder:"openrouter/free",hint:"OpenRouter API key"},
+  ollama:{title:"Ollama Cloud",model:"",placeholder:"Nama model cloud Ollama",hint:"Ollama Cloud API key"}
+};
+let password = "";
+let configState = null;
+const $ = id => document.getElementById(id);
+function toast(text){const el=$("toast");el.textContent=text;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),3200)}
+async function api(body, method="POST"){
+  const response=await fetch("/api/admin",{method,headers:{"Content-Type":"application/json","x-admin-password":password},body:method==="POST"?JSON.stringify(body):undefined});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request gagal");return data;
+}
+function renderProviders(cfg){
+  $("providers").innerHTML="";
+  for(const key of ["gemini","groq","openrouter","ollama"]){
+    const p=cfg.providers[key]||{};
+    const div=document.createElement("div");div.className="provider";
+    div.innerHTML=`<div class="provider-head"><div><div class="provider-name">${names[key].title}</div><div class="hint">${names[key].hint}</div></div><div class="status"><span class="dot ${p.configured?"on":""}"></span>${p.configured?"API key tersimpan":"Belum dikonfigurasi"}</div></div>
+      <div class="field"><label>API key</label><input class="input" type="password" autocomplete="off" id="${key}Key" placeholder="${p.configured?"Tersimpan · isi hanya jika ingin mengganti":"Masukkan API key"}"></div>
+      <div class="field"><label>Model ID</label><input class="input" id="${key}Model" value="${(p.model||names[key].model).replaceAll('"','&quot;')}" placeholder="${names[key].placeholder}"></div>
+      ${key==="ollama"?'<div class="field"><label>Ollama API base URL</label><input class="input" id="ollamaUrl" value="https://ollama.com" placeholder="https://ollama.com"></div>':""}`;
+    $("providers").appendChild(div);
+  }
+}
+async function toggleSkill(name){
+  const d=await api("/api/admin",{method:"POST",body:JSON.stringify({action:"toggle_skill",name})});
+  if(d.ok){ renderSkills(d.skills); setNotice("statusNotice",d.message,true); }
+  else setNotice("statusNotice",d.error||"Gagal mengubah status skill.",false);
+}
+async function deleteSkill(name){
+  const d=await api("/api/admin",{method:"POST",body:JSON.stringify({action:"delete_skill",name})});
+  if(d.ok){ renderSkills(d.skills); setNotice("statusNotice",d.message,true); }
+  else setNotice("statusNotice",d.error||"Gagal menghapus skill.",false);
+}
+function renderSkills(skills){
+  const summary=$("skillsSummary"), list=$("skillsList");
+  if(!summary||!list) return;
+  if(!skills){ summary.textContent="Tidak tersedia"; list.innerHTML=""; return; }
+  summary.textContent=`${skills.loadedCount} aktif · ${skills.disabledCount||0} nonaktif · ${skills.failedCount} gagal`;
+  const items=[
+    ...(skills.loaded||[]).map(s=>`<div class="provider"><div class="provider-head"><div><div class="provider-name">${s.name} <span class="hint">(${s.command||"trigger"} · ${s.builtin?"builtin":"dinamis"})</span></div><div class="hint">${s.description}</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="status"><span class="dot on"></span>${s.hasScript?"Script + AI":"Prompt-Only"} · ${s.output_type||"text"}</div><button class="btn-secondary" style="padding:6px 10px;font-size:.76rem" onclick="toggleSkill('${s.name}')">Nonaktifkan</button>${!s.builtin?`<button class="btn-danger" style="padding:6px 10px;font-size:.76rem" onclick="deleteSkill('${s.name}')">Hapus</button>`:""}</div></div></div>`),
+    ...(skills.disabled||[]).map(s=>`<div class="provider"><div class="provider-head"><div><div class="provider-name">${s.name} <span class="hint">(${s.builtin?"builtin":"dinamis"})</span></div><div class="hint">${s.description}</div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="status"><span class="dot"></span>Nonaktif</div><button class="btn-secondary" style="padding:6px 10px;font-size:.76rem" onclick="toggleSkill('${s.name}')">Aktifkan</button>${!s.builtin?`<button class="btn-danger" style="padding:6px 10px;font-size:.76rem" onclick="deleteSkill('${s.name}')">Hapus</button>`:""}</div></div></div>`),
+    ...(skills.failed||[]).map(s=>`<div class="provider"><div class="provider-head"><div><div class="provider-name" style="color:var(--bad)">${s.folder}</div><div class="hint" style="color:var(--bad)">${s.error}</div></div><div class="status"><span class="dot" style="background:var(--bad)"></span>Gagal dimuat</div></div></div>`)
+  ];
+  list.innerHTML=items.length?items.join(""):'<div class="hint">Belum ada folder skill ditemukan.</div>';
+}
+function showDashboard(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden"); }
+async function refresh(){
+  const d=await api(null,"GET");configState=d.config;
+  $("order").value=(d.config.aiOrder||["gemini","groq","openrouter","ollama"]).join(",");
+  $("systemPrompt").value=d.config.systemPrompt||"";
+  $("providerCount").textContent=Object.values(d.config.providers).filter(p=>p.configured).length+" / 4";
+  $("telegramState").textContent=d.telegram.connected?"Terhubung":"Belum terhubung";
+  $("botUsername").textContent=d.telegram.botName?"@"+d.telegram.botName:"—";
+  renderProviders(d.config);
+  renderSkills(d.skills);
+}
+$("loginBtn").onclick=async()=>{password=$("password").value;if(!password)return toast("Masukkan password admin.");try{await refresh();showDashboard();toast("Berhasil masuk.");}catch(e){toast(e.message);}};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("refreshBtn").onclick=async()=>{try{await refresh();toast("Status diperbarui.");}catch(e){toast(e.message)}};
+function collect(){
+  const providers={};
+  for(const n of Object.keys(names)){
+    providers[n]={apiKey:$(n+"Key").value,model:$(n+"Model").value};
+    if(n==="ollama")providers[n].baseUrl=$("ollamaUrl").value;
+  }
+  return {telegramToken:$("telegramToken").value,providers,aiOrder:$("order").value.split(","),systemPrompt:$("systemPrompt").value};
+}
+$("saveBtn").onclick=async()=>{try{await api({action:"save",...collect()});$("telegramToken").value="";for(const n of Object.keys(names))$(n+"Key").value="";await refresh();toast("Pengaturan berhasil disimpan.");}catch(e){toast(e.message)}};
+$("connectBtn").onclick=async()=>{try{const data=collect();await api({action:"save",...data});const result=await api({action:"connect",telegramToken:data.telegramToken,origin:location.origin});$("telegramToken").value="";await refresh();toast(result.message);}catch(e){toast(e.message)}};
+$("disconnectBtn").onclick=async()=>{try{const d=await api({action:"disconnect"});await refresh();toast(d.message)}catch(e){toast(e.message)}};
+
+$("analyzeFileBtn")?.addEventListener("click", async()=>{
+  const file=$("analysisFile")?.files?.[0];
+  if(!file){toast("Pilih file terlebih dahulu.");return;}
+  if(file.size>2*1024*1024){toast("Maksimal 2 MB untuk upload dashboard.");return;}
+  $("analysisOutput").textContent="Menganalisis...";
+  try{
+    const base64=await new Promise((resolve,reject)=>{
+      const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");reader.onerror=reject;reader.readAsDataURL(file);
+    });
+    const response=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json","x-admin-password":password},body:JSON.stringify({name:file.name,base64})});
+    const data=await response.json();
+    if(!response.ok||!data.ok) throw new Error(data.error||"Analisis gagal.");
+    $("analysisOutput").textContent=JSON.stringify(data.result,null,2);
+    toast("Analisis tersimpan di dashboard.");
+  }catch(e){$("analysisOutput").textContent=e.message;toast("Gagal menganalisis file.");}
+});
+</script>
+</body>
+</html>
